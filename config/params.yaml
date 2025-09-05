@@ -1,0 +1,52 @@
+# Parámetros del proyecto
+project:
+  seed: 42
+  target: "sales"
+  time_col: "date"
+  store_id_col: "store_nbr"
+  freq: "W-MON"   # semana ISO, corte lunes
+  horizon: 26
+
+paths:
+  raw: "data/raw"
+  processed: "data/processed"
+  external: "data/external"
+  reports: "reports"
+
+columns_optional:
+  promo_col: "onpromotion"
+
+features:
+  lags: [1, 2, 4, 13, 26, 52]
+  rollings:
+    - {window: 4,  stats: ["mean","std"]}
+    - {window: 8,  stats: ["mean"]}
+    - {window: 13, stats: ["mean"]}
+    - {window: 26, stats: ["mean"]}
+    - {window: 52, stats: ["mean"]}
+
+  add_time_signals: true   
+  include_promotions: true
+  include_oil: true
+  log1p_target: true
+
+model:
+  type: "lightgbm"         
+  objective: "rmse"
+  learning_rate: 0.07
+  n_estimators: 1500
+  num_leaves: 64
+  min_data_in_leaf: 50
+  subsample: 0.8
+  colsample_bytree: 0.8
+
+validation:
+  n_backtests: 4
+  horizon: 26               
+  metrics: ["wmape","smape","rmse"]
+
+forecast:
+  scenarios:
+    promos: "last_mean"     
+    oil: "hold_last"        
+  quantiles: [0.1, 0.5, 0.9]

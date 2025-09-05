@@ -1,0 +1,10 @@
+py -m src.features.build_features --config config/params.yaml ;
+py -m src.models.backtest --config config/params.yaml ;
+py -m src.models.train --config config/params.yaml ;
+py -m src.models.predict --config config/params.yaml ;
+py -m src.models.forecast_26w --config config/params.yaml ;
+py -m src.viz.plot_forecast ;
+py -m src.viz.plot_in_sample ;
+py -m src.viz.plot_series ;
+py -m src.features.build_features_explanatory --config config/params.yaml
+py -m src.evaluation.impact ;
